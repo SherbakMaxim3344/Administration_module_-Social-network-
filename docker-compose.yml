@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  social-network:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: shcherbak_maxim_lb3_app
+    ports:
+      - "3003:3003"   # HTTP порт
+      - "3444:3444"   # HTTPS порт - ДОБАВЬТЕ ЭТУ СТРОКУ!
+    volumes:
+      - ./data:/app/data
+      - ./public:/app/public
+      - ./ssl:/app/ssl  # ДОБАВЬТЕ для SSL сертификатов
+    environment:
+      - NODE_ENV=production
+      - HTTPS_PORT=3444  # ДОБАВЬТЕ переменную окружения
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
